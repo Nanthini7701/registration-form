@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registration Form</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <form id="registrationForm" class="card" novalidate>
+      <h1 class="title">Create an account</h1>
+
+      <div class="form-row">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" placeholder="e.g. Jane Doe" aria-describedby="nameError" required>
+        <span class="error" id="nameError" role="alert" aria-live="polite"></span>
+      </div>
+
+      <div class="form-row">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@domain.com" aria-describedby="emailError" required>
+        <span class="error" id="emailError" role="alert" aria-live="polite"></span>
+      </div>
+
+      <div class="form-row">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="At least 6 characters" aria-describedby="passwordError" required>
+        <span class="error" id="passwordError" role="alert" aria-live="polite"></span>
+      </div>
+
+      <div class="form-row">
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" name="confirm" type="password" placeholder="Retype your password" aria-describedby="confirmError" required>
+        <span class="error" id="confirmError" role="alert" aria-live="polite"></span>
+      </div>
+
+      <button id="submitBtn" class="btn" type="submit">Sign up</button>
+
+      <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

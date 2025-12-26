@@ -1,0 +1,47 @@
+/* Basic reset */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --accent:#4f46e5;
+  --muted:#6b7280;
+  --danger:#ef4444;
+  --success:#10b981;
+}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial; background:linear-gradient(180deg,#eef2ff 0%,var(--bg) 100%); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:2rem}
+
+.page{width:100%; max-width:420px}
+.card{background:var(--card); padding:2.25rem; border-radius:12px; box-shadow:0 6px 30px rgba(17,24,39,0.08); animation:fadeUp 420ms ease both}
+.title{font-size:1.25rem; margin-bottom:1rem; color:#111827}
+
+.form-row{display:flex; flex-direction:column; gap:.4rem; margin-bottom:1rem}
+label{font-size:.9rem; color:var(--muted)}
+input{padding:.75rem .9rem; border:1px solid #e6e9ef; border-radius:8px; outline:none; transition:box-shadow .18s ease, border-color .12s ease, transform .12s ease; font-size:1rem}
+input::placeholder{color:#9aa4b2}
+input:focus{border-color:var(--accent); box-shadow:0 6px 18px rgba(79,70,229,0.12); transform:translateY(-2px)}
+
+.error{color:var(--danger); font-size:.85rem; min-height:1em}
+.input-error{border-color:var(--danger) !important}
+.input-success{border-color:var(--success) !important}
+
+.btn{width:100%; padding:.85rem; border-radius:10px; border:none; background:linear-gradient(90deg,var(--accent),#7c3aed); color:white; font-weight:600; font-size:1rem; cursor:pointer; box-shadow:0 8px 24px rgba(79,70,229,0.14); transition:transform .14s ease, box-shadow .14s ease}
+.btn:hover{transform:translateY(-3px); box-shadow:0 14px 40px rgba(79,70,229,0.18)}
+.btn:disabled{opacity:.6; cursor:not-allowed; transform:none; box-shadow:none}
+
+.form-message{margin-top:1rem; font-weight:600; text-align:center}
+.form-message.success{color:var(--success)}
+.form-message.error{color:var(--danger)}
+
+/* subtle animations */
+@keyframes fadeUp{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+@keyframes shake{0%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}100%{transform:translateX(0)}}
+.input-shake{animation:shake 360ms ease}
+
+/* responsive */
+@media (max-width:480px){
+  .card{padding:1.2rem}
+  .title{font-size:1.1rem}
+}
+
+/* small decorative footer */
+body::after{content:""; position:fixed; inset:auto 12px 12px auto; width:42px; height:42px; border-radius:50%; background:linear-gradient(45deg,#a78bfa,#7c3aed); opacity:.08}
